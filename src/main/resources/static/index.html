@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Testing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="notes">
+        <div class="">
+            <div class="add-note">
+                <h2>Catatanku</h2>
+
+                <!-- Tambah Catatan -->
+                <button type="button" class="add-btn" onclick="showAddForms()">Tambah</button>
+            </div>
+
+            <!--  Form Note  -->
+            <div id="form-overlay">
+                <div class="form-note">
+                    <input type="text" id="note-title" placeholder="Judul Catatan"> <br>
+                    <textarea id="note-content" placeholder="Isi"></textarea> <br>
+                    <button type="button" onclick="kirimCatatan()">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <ul class="card-sticky-notes">
+            <!--  Diisi otomatis dengan JS -->
+        </ul>
+    </section>
+
+    <script>
+        function showAddForms() {
+            document.getElementById("form-overlay").style.display = 'block';
+        }
+
+        function hideAddForm() {
+            document.getElementById("form-overlay").style.display = 'none';
+        }
+
+        function kirimCatatan() {
+            const title = document.getElementById("note-title").value;
+            const content = document.getElementById("note-content").value;
+
+            // fetch() -> mengambil sumber daya dari server, Mengirim permintaan HTTP ke Spring Boot
+            fetch("http://localhost:8080/api/notes", {
+                // Menentukan jenis request-nya
+                method: "POST",
+                // Memberi tahu server bahwa data dalam format JSON
+                headers: {
+                    "Content-type": "application/json"
+                },
+                // Mengubah data JS menjadi JSON string untuk dikirim
+                body: JSON.stringify({title, content})
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not OK');
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("POST berhasil, data: " + data)
+                    alert("Catatan berhasil ditambahkan dengan ID: " + data.id);
+                    // kosongkan input setelah berhasil
+                    document.getElementById("note-title").value = "";
+                    document.getElementById("note-content").value = "";
+                    hideAddForm();
+
+                    setTimeout(() => {
+                        tampilkanCatatan(); // tunggu data disimpan dulu di backend
+                    }, 300);
+                })
+                .catch(error => {
+                    alert("Error: " + error.messages);
+                });
+        }
+
+        function tampilkanCatatan() {
+            // fetch() -> mengambil sumber daya dari server, Mengirim permintaan HTTP ke Spring Boot
+            fetch("http://localhost:8080/api/notes")
+                .then(response => response.json())
+                .then(notes => {
+                    const list = document.querySelector(".card-sticky-notes");
+                    list.innerHTML = ""     // kosongkan isi sebelumnya
+
+                    notes.reverse().forEach(note => {
+                        const li = document.createElement("li");
+                        li.className = "card-note";
+                        li.innerHTML = `
+                           <h3 class="card-note-title">
+                                <a href="/notes/${note.id}" class="card-note-link">${note.title}</a>
+                           </h3>
+                           <p class="overview-content">${note.content}</p>
+                        `;
+                        list.appendChild(li);
+                    });
+                });
+        }
+
+        // Panggil saat halaman dibuka
+        document.addEventListener("DOMContentLoaded", tampilkanCatatan);
+    </script>
+</body>
+</html>

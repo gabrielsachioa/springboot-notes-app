@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Coba</title>
+</head>
+<body>
+    <section class="note-details">
+        <h2 id="note-title">Memuat...</h2>
+        <p id="note-content"></p>
+    </section>
+
+    <script>
+        const noteId = window.location.pathname.split("/").pop();
+        console.log(noteId);
+
+        fetch(`http://localhost:8080/api/notes/${noteId}`)
+            .then(response => {
+                if (!response.ok) throw new Error('Not found');
+                return response.json();
+            })
+            .then(note => {
+                document.getElementById("note-title").textContent = note.title;
+                document.getElementById("note-content").textContent = note.content;
+            });
+    </script>
+</body>
+</html>

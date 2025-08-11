@@ -1,0 +1,113 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.add-note {
+    display: flex;
+    padding: 2rem 5rem;
+    justify-content: space-between;
+}
+
+.add-note > h2 {
+    font-size: 2em;
+}
+
+.add-note > .add-btn::before {
+    content: "+";
+}
+
+#form-overlay {
+    position: fixed;
+    display: none;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, .5);
+    z-index: 2;
+    cursor: pointer;
+}
+
+.form-note {
+    position: absolute;
+    width: 100%;
+    padding: 2rem 5rem;
+    text-align: center;
+}
+
+.form-note > input,
+.form-note > textarea,
+.form-note > button {
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 10px;
+}
+
+.form-note > input {
+    padding: .75rem;
+    font-size: 1.25em;
+}
+
+.form-note > textarea {
+    height: 300px;
+    font-size: 1.25em;
+}
+
+.form-note > button {
+    padding: .75rem;
+}
+
+.card-sticky-notes {
+    padding: 0 5rem;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.card-note {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    padding: 1rem;
+    background-color: #FED800;
+    box-shadow: 4px 4px 5px #888888;
+    transition: translate .3s ease-in-out;
+}
+
+.card-note .card-note-link {
+    text-decoration: none;
+    color: #222;
+}
+
+.card-note .card-note-link::before {
+    position: absolute;
+    content: "";
+    inset: 0;
+    z-index: 1;
+}
+
+card-note:focus-within :focus {
+    box-shadow: none;
+    outline: transparent;
+}
+
+card-note:hover,
+card-note:focus-within {
+    cursor: pointer;
+    translate: -.25em -.25em;
+    box-shadow: 10px 10px 0 #172136;
+}
+
+.overview-content {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
