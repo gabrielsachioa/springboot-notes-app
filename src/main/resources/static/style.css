@@ -78,6 +78,8 @@
     background-color: #FED800;
     box-shadow: 4px 4px 5px #888888;
     transition: translate .3s ease-in-out;
+
+
 }
 
 .card-note .card-note-link {
@@ -110,4 +112,16 @@ card-note:focus-within {
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.delete-btn {
+    position: absolute;
+    bottom: 15px;
+    
+    background-color: lightgray;
+    color: black;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
 }

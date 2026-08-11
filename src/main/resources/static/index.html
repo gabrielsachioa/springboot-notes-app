@@ -91,14 +91,34 @@
                         const li = document.createElement("li");
                         li.className = "card-note";
                         li.innerHTML = `
-                           <h3 class="card-note-title">
+                            <h3 class="card-note-title">
                                 <a href="/notes/${note.id}" class="card-note-link">${note.title}</a>
-                           </h3>
-                           <p class="overview-content">${note.content}</p>
+                            </h3>
+                            <p class="overview-content">${note.content}</p>
+                            <button type="button" onclick="hapusCatatan(${note.id})" class="delete-btn">Hapus</button>
                         `;
                         list.appendChild(li);
                     });
                 });
+        }
+
+        function hapusCatatan(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus catatan ini?")) {
+                fetch(`http://localhost:8080/api/notes/${id}`, {
+                    method: "DELETE"
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            alert("Catatan berhasil dihapus");
+                            tampilkanCatatan(); // Refresh daftar catatan otomatis
+                        } else {
+                            alert("Gagal menghapus catatan");
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error:", error);
+                    });
+            }
         }
 
         // Panggil saat halaman dibuka
